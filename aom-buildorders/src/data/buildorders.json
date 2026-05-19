@@ -1,0 +1,326 @@
+{
+  "Zeus": {
+    "strategy": "Military Focus - Cod1eh",
+    "ages": {
+      "Archaic": [
+        "3 aldeanos a comida (caza/berries)",
+        "2 aldeanos a madera",
+        "2 aldeanos a oro",
+        "Construir Granary cerca de comida",
+        "Construir Storehouse cerca de madera",
+        "Construir casas para mantener población",
+        "Construir Templo alrededor del minuto 2:30",
+        "Avanzar a Clásica con Athena"
+      ],
+      "Classical": [
+        "Añadir más aldeanos a comida y madera",
+        "Construir más casas para evitar bloqueo de población",
+        "Levantar Military Buildings (Barracks, Archery Range)",
+        "Presionar temprano con hoplitas y arqueros",
+        "Usar Bolt para eliminar unidades clave",
+        "Expandir con segunda Town Center si el mapa lo permite"
+      ]
+    },
+    "notes": [
+      "Enfoque militar temprano, economía más lenta pero presencia fuerte en Clásica",
+      "Ideal en mapas de tierra donde el control inicial es crítico",
+      "Mantener producción constante de unidades y evitar bloqueo de población"
+    ]
+  },
+  "Ra": {
+    "strategy": "Standard Fast Classical",
+    "ages": {
+      "Archaic": [
+        "2 aldeanos a oro",
+        "3 aldeanos a comida",
+        "Construir Monumento temprano",
+        "Construir casas para población",
+        "Avanzar a Clásica con Ptah"
+      ],
+      "Classical": [
+        "Expandir con segunda Town Center",
+        "Construir Military Buildings (Barracks, Archery Range)",
+        "Producción constante de unidades",
+        "Usar poderes divinos para controlar mapa"
+      ]
+    },
+    "notes": [
+      "Ra depende de monumentos para favor, así que construirlos temprano es clave",
+      "La transición rápida a Clásica permite aprovechar sus unidades fuertes",
+      "Ideal en mapas abiertos donde se puede expandir rápido"
+    ]
+  },
+  "Poseidon": {
+    "strategy": "Cavalry Rush - Aggressive Classical",
+    "ages": {
+      "Archaic": [
+        "4 aldeanos a comida (caza/berries)",
+        "2 aldeanos a madera",
+        "1 aldeano a oro",
+        "Construir Granary cerca de comida",
+        "Construir Storehouse cerca de madera",
+        "Construir casas para mantener población",
+        "Avanzar a Clásica con Hermes"
+      ],
+      "Classical": [
+        "Construir Stable inmediatamente",
+        "Producir Hippikons y Prodromos",
+        "Hostigar aldeanos enemigos con caballería",
+        "Usar Ceasefire si necesitas ganar tiempo",
+        "Añadir aldeanos a oro para mantener producción",
+        "Expandir con segunda Town Center si la presión funciona"
+      ]
+    },
+    "notes": [
+      "Poseidon brilla con rushes de caballería gracias a su bonus de velocidad",
+      "Los Militia gratis al perder edificios dan defensa extra",
+      "El Hippocamp da visión del mar sin costo — útil en mapas con agua",
+      "Presión temprana para forzar al rival a gastar recursos en defensa"
+    ]
+  },
+  "Hades": {
+    "strategy": "Defensive Boom - Late Game Power",
+    "ages": {
+      "Archaic": [
+        "4 aldeanos a comida (caza/berries)",
+        "2 aldeanos a madera",
+        "1 aldeano a oro",
+        "Construir Granary y Storehouse temprano",
+        "Construir casas para mantener población",
+        "Construir Templo para generar favor",
+        "Avanzar a Clásica con Ares"
+      ],
+      "Classical": [
+        "Construir segunda Town Center rápido",
+        "Construir muros en choke points",
+        "Levantar Barracks y Archery Range",
+        "Producir hoplitas y Toxotes defensivamente",
+        "Usar Pestilence para frenar ataques enemigos",
+        "Boomer fuerte: muchos aldeanos a todos los recursos"
+      ]
+    },
+    "notes": [
+      "Hades tiene edificios con más HP — ideal para jugar defensivo",
+      "Los aldeanos muertos van al Sentinel — defensa pasiva constante",
+      "Fuerte en late game con unidades míticas de Heroica y Mítica",
+      "Proteger la economía es prioridad, el timing fuerte llega después"
+    ]
+  },
+  "Isis": {
+    "strategy": "Tech Boom - Monument Control",
+    "ages": {
+      "Archaic": [
+        "3 aldeanos a comida",
+        "2 aldeanos a oro",
+        "2 aldeanos a madera",
+        "Construir Monumento temprano (protege de poderes divinos)",
+        "Construir casas para población",
+        "Avanzar a Clásica con Bast"
+      ],
+      "Classical": [
+        "Expandir con segunda Town Center inmediata",
+        "Construir más Monumentos para favor y protección",
+        "Construir Barracks y producir Spearmen y Slingers",
+        "Usar Prosperity para boost económico",
+        "Tecnología barata de Isis — investigar todo lo posible",
+        "Transición a Heroica cuando la economía sea estable"
+      ]
+    },
+    "notes": [
+      "Los Monumentos de Isis bloquean poderes divinos enemigos en su área",
+      "Las tecnologías cuestan menos — aprovechar para sacar ventaja tech",
+      "Isis es la diosa más versátil de Egipto — se adapta a cualquier situación",
+      "Bast da Sphinx que es un scout excelente en Clásica"
+    ]
+  },
+  "Set": {
+    "strategy": "Animal Rush - Aggressive Early",
+    "ages": {
+      "Archaic": [
+        "3 aldeanos a comida",
+        "2 aldeanos a madera",
+        "Convertir animales salvajes con Priests desde el inicio",
+        "Usar animales convertidos como scouts gratuitos",
+        "Construir Monumento para favor",
+        "Avanzar a Clásica con Anubis"
+      ],
+      "Classical": [
+        "Usar animales convertidos para hostigar aldeanos",
+        "Construir Barracks — producir Axemen y Spearmen",
+        "Invocar Anubites con favor acumulado",
+        "Presión constante con unidades baratas + animales",
+        "Usar Feral para potenciar animales convertidos",
+        "No dejar que el rival se estabilice"
+      ]
+    },
+    "notes": [
+      "Set es el dios más agresivo de Egipto — presión desde Archaic",
+      "Los animales convertidos no cuestan recursos — aprovechar al máximo",
+      "Priests son multi-uso: convierten, curan y generan favor",
+      "Si el rush no funciona, la transición a late game es difícil"
+    ]
+  },
+  "Odin": {
+    "strategy": "Infantry Push - Raiding Classical",
+    "ages": {
+      "Archaic": [
+        "4 Gatherers a comida (caza)",
+        "2 Gatherers a madera",
+        "Enviar Ulfsarks a construir Temple y casas",
+        "Los cuervos de Odin dan scouting automático",
+        "Construir Ox Cart cerca de recursos",
+        "Avanzar a Clásica con Forseti"
+      ],
+      "Classical": [
+        "Producir Ulfsarks y Throwing Axemen desde Longhouse",
+        "Usar Healing Spring para mantener unidades vivas",
+        "Raiding constante a la economía enemiga",
+        "Los Hersir generan favor en combate — mantenerlos peleando",
+        "Añadir más Gatherers a comida y oro",
+        "Presionar con masa de infantería"
+      ]
+    },
+    "notes": [
+      "Odin tiene el mejor scouting gracias a los cuervos — usarlos para encontrar caza",
+      "La caza de Odin dura más — priorizar animales para comida",
+      "Los Ulfsarks construyen y pelean — muy versátiles",
+      "Norsemen generan favor peleando, no rezando — mantener combates activos"
+    ]
+  },
+  "Thor": {
+    "strategy": "Dwarf Economy - Fast Heroic",
+    "ages": {
+      "Archaic": [
+        "2 Dwarves a oro (recolectan oro más rápido)",
+        "3 Gatherers a comida",
+        "2 Gatherers a madera",
+        "Construir Ox Cart con Ulfsark cerca de recursos",
+        "Los Dwarves son mejores en oro y madera — asignarlos ahí",
+        "Avanzar a Clásica con Freyja"
+      ],
+      "Classical": [
+        "Construir Armory barata (bonus de Thor)",
+        "Investigar mejoras de Armory temprano",
+        "Producir Ulfsarks y Raiders desde Longhouse",
+        "Usar Forest Fire para eliminar bosques estratégicos",
+        "Expandir economía con más Dwarves",
+        "Transición rápida a Heroica con Skadi o Bragi"
+      ]
+    },
+    "notes": [
+      "Thor tiene Armory barata — investigar todas las mejoras posible",
+      "Los Dwarves recolectan oro y madera más rápido pero comida más lento",
+      "Enfoque económico: Thor es el dios nórdico más orientado al boom",
+      "Su timing fuerte es en Heroica con upgrades de Armory completados"
+    ]
+  },
+  "Loki": {
+    "strategy": "Myth Unit Spam - Chaos Rush",
+    "ages": {
+      "Archaic": [
+        "4 Gatherers a comida",
+        "2 Gatherers a madera",
+        "Enviar Ulfsarks a construir Temple rápido",
+        "Los Hersir invocan myth units gratis al pelear — priorizar combate",
+        "Construir casas y Ox Cart",
+        "Avanzar a Clásica con Heimdall"
+      ],
+      "Classical": [
+        "Producir Hersir constantemente — generan myth units gratis",
+        "Construir Longhouse y producir Ulfsarks de apoyo",
+        "Usar Undermine para destruir edificios rápido",
+        "Presión con Hersir + myth units invocados",
+        "Mantener combate activo para maximizar invocaciones",
+        "Raiding con unidades rápidas en los flancos"
+      ]
+    },
+    "notes": [
+      "Loki depende de Hersir — son su unidad clave para generar myth units",
+      "Los myth units invocados son gratis pero aleatorios — cantidad sobre calidad",
+      "Estilo de juego caótico y agresivo — no dejar que el rival se prepare",
+      "Si pierdes los Hersir, pierdes tu ventaja principal"
+    ]
+  },
+  "Kronos": {
+    "strategy": "Time Shift Aggression - Fast Expand",
+    "ages": {
+      "Archaic": [
+        "4 Citizens a comida",
+        "2 Citizens a madera",
+        "1 Citizen a oro",
+        "Construir Manor Houses para población (también generan Citizens)",
+        "Los Citizens de Atlantis construyen solos — enviar y olvidar",
+        "Avanzar a Clásica con Prometheus"
+      ],
+      "Classical": [
+        "Usar Deconstruction para destruir edificios enemigos clave",
+        "Time Shift: mover edificios al frente como forward base",
+        "Producir Murmillo y Turma desde Military Barracks y Counter-Barracks",
+        "Los Citizens son auto-suficientes — no necesitan micromanagement",
+        "Presión temprana con Time Shift de Military Buildings",
+        "Expandir con más Manor Houses"
+      ]
+    },
+    "notes": [
+      "Time Shift es devastador — puedes mover un Barracks al frente sin costo",
+      "Kronos es el dios atlante más agresivo gracias a esta habilidad",
+      "Los Citizens atlantes son lentos pero no necesitan drop-off buildings",
+      "Usar Deconstruction en Town Centers o Temples enemigos es muy efectivo"
+    ]
+  },
+  "Oranos": {
+    "strategy": "Sky Passage Network - Map Control",
+    "ages": {
+      "Archaic": [
+        "3 Citizens a comida",
+        "2 Citizens a madera",
+        "2 Citizens a oro",
+        "Construir Manor Houses para población",
+        "Construir Sky Passage temprano para movilidad",
+        "Avanzar a Clásica con Oceanus"
+      ],
+      "Classical": [
+        "Construir Sky Passages en puntos estratégicos del mapa",
+        "Red de Sky Passages = movilidad total del ejército",
+        "Producir Turma (caballería) y Murmillo",
+        "Usar Shockwave si te rushean",
+        "Expandir economía — Citizens no necesitan buildings de drop-off",
+        "Controlar mapa con visión y movilidad superior"
+      ]
+    },
+    "notes": [
+      "Sky Passages permiten teletransportar ejércitos — posicionarlos bien",
+      "Oranos es el dios atlante más versátil y orientado a control de mapa",
+      "Los oráculos de Oranos son mejores scouts — usarlos para visión",
+      "Fuerte en mapas grandes donde la movilidad es crucial"
+    ]
+  },
+  "Gaia": {
+    "strategy": "Green Boom - Eco Fortress",
+    "ages": {
+      "Archaic": [
+        "4 Citizens a comida",
+        "2 Citizens a madera",
+        "1 Citizen a oro",
+        "Los edificios de Gaia generan vegetación — comida gratis pasiva",
+        "Construir Manor Houses cerca de recursos",
+        "Construir Town Center adicional si es posible",
+        "Avanzar a Clásica con Leto"
+      ],
+      "Classical": [
+        "Expandir agresivamente con Town Centers",
+        "Los edificios generan Lush — más comida pasiva",
+        "Construir Military Buildings y producir Murmillo y Arcus",
+        "Usar Gaia Forest para bloquear caminos o crear choke points",
+        "Economía sólida gracias a Lush — invertir en tech",
+        "Transición a Heroica con Spider Lair de Leto"
+      ]
+    },
+    "notes": [
+      "Gaia es la diosa atlante más económica — Lush es comida gratis",
+      "Los edificios generan vegetación que se puede recolectar",
+      "Jugar defensivo y boomear es la clave — no apresurarse a atacar",
+      "Muy fuerte en late game con economía superior"
+    ]
+  }
+}

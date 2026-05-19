@@ -1,0 +1,29 @@
+{
+  "name": "aom-buildorders",
+  "version": "1.0.0",
+  "description": "Age of Mythology - Build Orders",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "esbuild src/index.tsx --bundle --outfile=dist/index.js --platform=node --external:electron",
+    "dev": "esbuild src/index.tsx --bundle --outfile=dist/index.js --platform=node --external:electron --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "electron": "^41.1.1",
+    "esbuild": "^0.28.0",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.14.0",
+    "cheerio": "^1.2.0",
+    "express": "^5.2.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

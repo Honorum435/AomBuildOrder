@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1775686174930,
+    "god": "Poseidon",
+    "civilization": "Greek",
+    "strategy": "Defensa y avance lento",
+    "ages": {
+      "Archaic": [
+        "4 a comida",
+        "2 oro",
+        "1 madera",
+        "4 comida",
+        "templo y casa",
+        "3 madera",
+        "3 oro"
+      ],
+      "Classical": [
+        "Construir establo",
+        "mandar a oro",
+        "mandar a comida"
+      ]
+    },
+    "notes": [],
+    "strongVs": [],
+    "weakVs": [
+      "Loki",
+      "Thor",
+      "Freyr"
+    ],
+    "createdAt": "2026-04-08T22:09:34.931Z"
+  }
+]

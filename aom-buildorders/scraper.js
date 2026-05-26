@@ -4,6 +4,14 @@ const cheerio = require('cheerio');
 const WIX_BASE = 'https://stoephoertje27.wixsite.com/deities-of-death';
 const GITHUB_BASE = 'https://kries-dev.github.io';
 
+// Build orders are hosted directly in this GitHub repo / Pages site.
+// We discover them straight from the repo tree instead of relying on the
+// Wix god pages (which don't exist for every civilization, e.g. Aztec).
+const BO_REPO = 'Kries-Dev/BuildOrders';
+const BO_TREE_API = `https://api.github.com/repos/${BO_REPO}/git/trees/main?recursive=1`;
+const BO_DIR = 'Build Orders/';
+const BO_BASE_URL = `${GITHUB_BASE}/BuildOrders/Build%20Orders/`;
+
 const GODS = {
   Greek: ['Zeus', 'Hades', 'Poseidon', 'Demeter'],
   Egyptian: ['Ra', 'Isis', 'Set'],
@@ -11,6 +19,7 @@ const GODS = {
   Atlantean: ['Gaia', 'Oranos', 'Kronos'],
   Chinese: ['Fuxi', 'Nuwa', 'Shennong'],
   Japanese: ['Amaterasu', 'Tsukuyomi', 'Susanoo'],
+  Aztec: ['Quetzalcoatl', 'Tezcatlipoca', 'Huitzilopochtli'],
 };
 
 // Build a flat map: god name (lowercase) -> { name, civilization }
@@ -26,6 +35,48 @@ const GOD_SLUGS = {
   zeus: 'BuildOrders/Zeus',
   freyr: 'freyr',
 };
+
+/**
+ * Resolve { name, civilization } from a god string that may contain several
+ * gods, e.g. "Tezcatlipoca & Huitzilopochtli". Returns the first known match.
+ */
+function resolveGodInfo(godStr) {
+  if (!godStr) return {};
+  const lower = godStr.toLowerCase().trim();
+  if (GOD_INFO[lower]) return GOD_INFO[lower];
+  const parts = lower.split(/[&+,/]/).map(s => s.trim());
+  for (const p of parts) {
+    if (GOD_INFO[p]) return GOD_INFO[p];
+  }
+  return {};
+}
+
+/**
+ * List every build order page URL by reading the GitHub repo tree directly.
+ */
+async function fetchAllBuildOrderUrls() {
+  try {
+    const { data } = await axios.get(BO_TREE_API, {
+      timeout: 15000,
+      headers: {
+        'User-Agent': 'aom-buildorders',
+        Accept: 'application/vnd.github+json',
+      },
+    });
+    const tree = data.tree || [];
+    return tree
+      .filter(
+        node =>
+          node.type === 'blob' &&
+          node.path.startsWith(BO_DIR) &&
+          node.path.toLowerCase().endsWith('.html')
+      )
+      .map(node => BO_BASE_URL + encodeURIComponent(node.path.slice(BO_DIR.length)));
+  } catch (err) {
+    console.error('Error fetching build order list from GitHub:', err.message);
+    return [];
+  }
+}
 
 /**
  * Fetch the god page from the Wix site and return build order URLs.
@@ -70,7 +121,7 @@ function parseBuildOrderPage(html, url) {
   const buildName = titleParts.length >= 2 ? titleParts.slice(1, -1).join(' - ') : '';
   const author = titleParts.length >= 3 ? titleParts[titleParts.length - 1] : '';
 
-  const godInfo = GOD_INFO[god.toLowerCase()] || {};
+  const godInfo = resolveGodInfo(god);
 
   const sections = [];
   $('.section').each((_, sectionEl) => {
@@ -151,30 +202,45 @@ async function fetchBuildOrder(url) {
 }
 
 /**
- * Fetch all build orders for a specific god.
+ * Does a build order's god field (e.g. "Tezcatlipoca & Huitzilopochtli")
+ * include the requested god?
+ */
+function godMatches(godStr, target) {
+  if (!godStr) return false;
+  return godStr
+    .toLowerCase()
+    .split(/[&+,/]/)
+    .map(s => s.trim())
+    .includes(target.toLowerCase());
+}
+
+/**
+ * Fetch all build orders for a specific god (filters the full repo listing
+ * by the god name found in each file name).
  */
 async function fetchBuildOrdersForGod(godName) {
-  const links = await fetchGodBuildOrderLinks(godName);
-  const results = await Promise.all(links.map(url => fetchBuildOrder(url)));
+  const urls = await fetchAllBuildOrderUrls();
+  const matching = urls.filter(url => {
+    const file = decodeURIComponent(url.slice(BO_BASE_URL.length));
+    const godPart = file.split(' - ')[0];
+    return godMatches(godPart, godName);
+  });
+  const results = await Promise.all(matching.map(url => fetchBuildOrder(url)));
   return results.filter(Boolean);
 }
 
 /**
- * Fetch all build orders for all gods.
+ * Fetch all build orders by reading the full list from the GitHub repo.
  */
 async function fetchAllBuildOrders() {
-  const allGods = Object.keys(GOD_INFO);
+  const urls = await fetchAllBuildOrderUrls();
   const all = [];
 
-  // Process in batches to avoid overwhelming the servers
-  for (let i = 0; i < allGods.length; i += 3) {
-    const batch = allGods.slice(i, i + 3);
-    const batchResults = await Promise.all(
-      batch.map(god => fetchBuildOrdersForGod(god))
-    );
-    for (const results of batchResults) {
-      all.push(...results);
-    }
+  // Process in batches to avoid overwhelming the server
+  for (let i = 0; i < urls.length; i += 5) {
+    const batch = urls.slice(i, i + 5);
+    const results = await Promise.all(batch.map(url => fetchBuildOrder(url)));
+    all.push(...results.filter(Boolean));
   }
 
   return all;
@@ -183,7 +249,10 @@ async function fetchAllBuildOrders() {
 module.exports = {
   GODS,
   GOD_INFO,
+  godMatches,
+  resolveGodInfo,
   fetchGodBuildOrderLinks,
+  fetchAllBuildOrderUrls,
   fetchBuildOrder,
   fetchBuildOrdersForGod,
   fetchAllBuildOrders,

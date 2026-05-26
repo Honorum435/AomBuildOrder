@@ -6,6 +6,7 @@ const {
   GOD_INFO,
   fetchBuildOrdersForGod,
   fetchAllBuildOrders,
+  godMatches,
 } = require('./scraper');
 
 const app = express();
@@ -51,8 +52,7 @@ app.get('/build-orders', async (req, res) => {
     let buildOrders = await getCachedBuildOrders();
 
     if (god) {
-      const godLower = god.toLowerCase();
-      buildOrders = buildOrders.filter(bo => bo.god.toLowerCase() === godLower);
+      buildOrders = buildOrders.filter(bo => godMatches(bo.god, god));
     }
 
     const civFilter = civilization || civ;
@@ -134,7 +134,7 @@ app.get('/build-orders/:god', async (req, res) => {
     }
 
     const buildOrders = await getCachedBuildOrders();
-    const filtered = buildOrders.filter(bo => bo.god.toLowerCase() === godName);
+    const filtered = buildOrders.filter(bo => godMatches(bo.god, godName));
 
     res.json({
       god: info.name,

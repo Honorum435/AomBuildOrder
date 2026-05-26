@@ -6,7 +6,32 @@
   "scripts": {
     "start": "electron .",
     "build": "esbuild src/index.tsx --bundle --outfile=dist/index.js --platform=node --external:electron",
-    "dev": "esbuild src/index.tsx --bundle --outfile=dist/index.js --platform=node --external:electron --watch"
+    "dev": "esbuild src/index.tsx --bundle --outfile=dist/index.js --platform=node --external:electron --watch",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.aom.buildorders",
+    "productName": "AoM Build Orders",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "api.js",
+      "scraper.js",
+      "dist/index.js",
+      "public/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "keywords": [],
   "author": "",
@@ -16,7 +41,10 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "electron": "^41.1.1",
+    "electron-builder": "^26.8.1",
     "esbuild": "^0.28.0",
+    "jimp": "^1.6.1",
+    "png-to-ico": "^3.0.1",
     "typescript": "^6.0.2"
   },
   "dependencies": {

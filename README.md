@@ -101,11 +101,3 @@ npm start
 | China | Fuxi, Nuwa, Shennong |
 | Japonesa | Amaterasu, Tsukuyomi, Susanoo |
 
----
-
-## 🛠️ Instalación y uso
-
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/Honorum435/AomBuildOrder.git
-   cd AomBuildOrder
